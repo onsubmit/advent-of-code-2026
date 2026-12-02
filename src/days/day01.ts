@@ -1,4 +1,4 @@
-import { multiplyArray } from '../arrayMethods';
+import { multiplyArray, sortArrayBy } from '../arrayMethods';
 
 export const getPartOneSolution = (input: string): string => {
   const lines = parseInput(input);
@@ -43,7 +43,18 @@ export const getPartOneSolution = (input: string): string => {
 };
 
 export const getPartTwoSolution = (input: string): string => {
-  return '0';
+  const lines = parseInput(input);
+
+  const map = new Map<number, number>();
+
+  for (const line of lines) {
+    const number = parseInt(line, 10);
+    const occurrences = map.has(number) ? map.get(number) + 1 : 1;
+    map.set(number, occurrences);
+  }
+
+  const arr = sortArrayBy([...map.entries()], ([_, occurrences]) => occurrences);
+  return multiplyArray([arr[0][0], arr[1][0], arr[2][0]]).toString();
 };
 
 const parseInput = (input: string): Array<string> => {

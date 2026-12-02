@@ -10,17 +10,17 @@ export const getPartOneSolution = (input: string): string => {
   function updateMinMostCommon(): void {
     const mostCommonOccurrences = [...threeMostCommonIds].map((value) => ({
       value,
-      occurrences: map.get(value),
+      occurrences: map.get(value)!,
     }));
     minMostCommon = mostCommonOccurrences.reduce(
       (acc, curr) => (curr.occurrences < acc.occurrences ? curr : acc),
-      mostCommonOccurrences[0] || undefined
+      mostCommonOccurrences[0] || null
     );
   }
 
   for (const line of lines) {
     const number = parseInt(line, 10);
-    const occurrences = map.has(number) ? map.get(number) + 1 : 1;
+    const occurrences = map.has(number) ? map.get(number)! + 1 : 1;
     map.set(number, occurrences);
 
     if (threeMostCommonIds.size < 3) {
@@ -31,8 +31,8 @@ export const getPartOneSolution = (input: string): string => {
         updateMinMostCommon();
       }
 
-      if (occurrences > minMostCommon.occurrences) {
-        threeMostCommonIds.delete(minMostCommon.value);
+      if (occurrences > minMostCommon!.occurrences) {
+        threeMostCommonIds.delete(minMostCommon!.value);
         threeMostCommonIds.add(number);
         updateMinMostCommon();
       }
@@ -49,7 +49,7 @@ export const getPartTwoSolution = (input: string): string => {
 
   for (const line of lines) {
     const number = parseInt(line, 10);
-    const occurrences = map.has(number) ? map.get(number) + 1 : 1;
+    const occurrences = map.has(number) ? map.get(number)! + 1 : 1;
     map.set(number, occurrences);
   }
 

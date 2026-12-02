@@ -101,9 +101,6 @@ export default function Day({ day, getPartOneSolution, getPartTwoSolution }: Day
                   setPart1State((s) => ({ ...s, iterations: parseInt(e.target.value, 10) }));
                 }
               }}
-              InputLabelProps={{
-                shrink: true,
-              }}
             />
           </div>
         </div>
@@ -151,9 +148,6 @@ export default function Day({ day, getPartOneSolution, getPartTwoSolution }: Day
                 if (newValue > 0 && newValue < 1000) {
                   setPart2State((s) => ({ ...s, iterations: parseInt(e.target.value, 10) }));
                 }
-              }}
-              InputLabelProps={{
-                shrink: true,
               }}
             />
           </div>

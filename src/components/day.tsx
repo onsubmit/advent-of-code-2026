@@ -46,12 +46,12 @@ export default function Day({ day, getPartOneSolution, getPartTwoSolution }: Day
     <div className={styles.day}>
       <h1>Day {day}</h1>
       <p>
-        <Link href={`https://adventofcode.com/2025/day/${day}`} target="_blank">
+        <Link href={`https://adventofcode.com/2026/day/${day}`} target="_blank">
           Problem
         </Link>
       </p>
       <p>
-        <Link href={`https://adventofcode.com/2025/day/${day}/input`} target="_blank">
+        <Link href={`https://adventofcode.com/2026/day/${day}/input`} target="_blank">
           Input
         </Link>
       </p>
